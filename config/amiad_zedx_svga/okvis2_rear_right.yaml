@@ -105,7 +105,7 @@ frontend_parameters:
     octaves: 0
     max_num_keypoints: 700 # per camera
     keyframe_overlap: 0.60
-    use_cnn: false
+    use_cnn: true
     parallelise_detection: true
     num_matching_threads: 4
 

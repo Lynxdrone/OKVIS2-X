@@ -73,6 +73,11 @@ def launch_setup(context):
              }],
              # the node subscribes to absolute topics /okvis/cam<i>/image_raw and /okvis/imu0
              remappings=remappings),
+        # identity odom -> world: OKVIS publishes in 'world', this hangs it under 'odom'
+        Node(package='tf2_ros', executable='static_transform_publisher', name='odom_to_world',
+             namespace='okvis', output='screen',
+             arguments=['--frame-id', 'odom', '--child-frame-id', 'world'],
+             parameters=[{'use_sim_time': use_sim_time}]),
     ]
     if arg('rviz').perform(context).lower() == 'true':
         actions.append(Node(
